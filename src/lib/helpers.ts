@@ -115,6 +115,7 @@ export function translateApiError(
     "Terjadi kesalahan. Silakan coba lagi nanti.": "auth.errorTryAgain",
     "Terjadi kesalahan. Silakan coba lagi.": "auth.errorTryAgain",
     "Terlalu banyak permintaan. Silakan coba lagi nanti.": "auth.tooManyRequests",
+    "Terlalu banyak request, coba lagi nanti": "auth.tooManyRequests",
     "Jika email terdaftar, link reset password akan dikirimkan.": "auth.ifEmailRegistered",
     "Username wajib diisi": "auth.usernameRequired",
     "Password saat ini dan password baru harus diisi": "auth.currentAndNewRequired",
@@ -128,6 +129,32 @@ export function translateApiError(
     "User tidak ditemukan": "error.userNotFound",
     "Username tidak cocok": "settings.usernameMismatch",
     "Gagal menghapus akun": "settings.deleteError",
+    // ── Comments & Posts ────────────────────────────────
+    "Komentar tidak ditemukan": "auth.commentNotFound",
+    "Bukan komentar Anda": "auth.notYourComment",
+    "Konten tidak boleh kosong": "auth.contentCannotBeEmpty",
+    "Komentar tidak boleh kosong": "auth.commentCannotBeEmpty",
+    "Hanya pemilik postingan yang bisa menyematkan komentar": "auth.onlyPostOwnerCanPin",
+    "Isi minimal teks, gambar, atau link": "auth.contentRequired",
+    "Judul project harus diisi": "auth.projectTitleRequired",
+    "Postingan tidak ditemukan": "auth.postNotFound",
+    "Komentar induk tidak ditemukan": "auth.parentCommentNotFound",
+    "Tidak bisa membalas komentar yang sudah merupakan balasan": "auth.cannotReplyToReply",
+    "Bukan postinganmu": "auth.notYourPost",
+    "Postingan berhasil dihapus": "auth.postDeleted",
+    "Project tidak ditemukan": "auth.projectNotFound",
+    "Forbidden": "auth.forbidden",
+    "Unauthorized": "auth.loginRequired",
+    // ── Jobs ────────────────────────────────────────────
+    "Judul lowongan wajib diisi": "auth.jobTitleRequired",
+    "Nama perusahaan wajib diisi": "auth.companyNameRequired",
+    "Lowongan tidak ditemukan": "auth.jobNotFound",
+    "Bukan lowongan kamu": "auth.notYourJob",
+    "Lowongan berhasil dihapus": "auth.jobDeleted",
+    // ── Notifications ───────────────────────────────────
+    "Gagal memuat notifikasi": "auth.failedToLoadNotifications",
+    "Gagal update notifikasi": "auth.failedToUpdateNotifications",
+    "Gagal menghapus notifikasi": "auth.failedToDeleteNotifications",
   };
 
   const key = map[message];

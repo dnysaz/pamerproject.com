@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslation } from "@/lib/lang";
+import { translateApiError } from "@/lib/helpers";
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -45,7 +46,7 @@ export default function ResetPasswordPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || t("auth.resetPasswordFailed"));
+        throw new Error(translateApiError(data.message, t) || t("auth.resetPasswordFailed"));
       }
 
       setSuccess(true);

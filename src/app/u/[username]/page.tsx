@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useTranslation } from "@/lib/lang";
-import { parsePostImage, getTimeAgo, getObjPosition, getZoomLevel } from "@/lib/helpers";
+import { parsePostImage, getTimeAgo, getObjPosition, getZoomLevel, translateApiError } from "@/lib/helpers";
 import renderContent from "@/lib/renderContent";
 import { useInfiniteScroll } from "@/lib/hooks";
 import PageSkeleton from "@/components/PageSkeleton";
@@ -214,7 +214,7 @@ export default function ProfilePage() {
       const res = await fetch(pinUrl, { method: "POST" });
       if (!res.ok) {
         const data = await res.json();
-        alert(data.message || t("rightSidebar.unpinFailed"));
+        alert(translateApiError(data.message, t) || t("rightSidebar.unpinFailed"));
         setRefreshKey((k) => k + 1);
       }
       window.dispatchEvent(new CustomEvent("pinned-projects-updated"));
@@ -347,7 +347,7 @@ export default function ProfilePage() {
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) throw new Error("Gagal menyimpan foto");
+      if (!res.ok) throw new Error(t("settings.savePhotoFailed"));
       // Trigger session refresh — JWT callback akan baca avatar terbaru dari DB
       window.dispatchEvent(new CustomEvent("session-refresh"));
       setRefreshKey((k) => k + 1);

@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import Avatar from "./ui/Avatar";
 import { useTranslation } from "@/lib/lang";
+import { translateApiError } from "@/lib/helpers";
 
 type PostType = "cerita" | "project";
 
@@ -348,7 +349,7 @@ export default function MulaiPamerModal({
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.message || t("createPost.placeholder"));
+        throw new Error(translateApiError(err.message, t) || t("createPost.placeholder"));
       }
 
       onSuccess?.();

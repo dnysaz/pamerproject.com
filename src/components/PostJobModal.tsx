@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { Loader2 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/lib/lang";
+import { translateApiError } from "@/lib/helpers";
 
 interface JobFormData {
   title: string;
@@ -137,7 +138,7 @@ export default function PostJobModal({ onClose, onSuccess, editJob }: PostJobMod
 
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.message || t("freelance.noJobs"));
+        throw new Error(translateApiError(data.message, t) || t("freelance.noJobs"));
       }
 
       onSuccess();
