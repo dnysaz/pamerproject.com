@@ -331,11 +331,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       {/* Backdrop — purely visual, NO close-on-click-outside */}
       <div className="fixed inset-0 bg-black/50 backdrop-blur-md" />
 
-      {/* Mobile: bottom sheet — Desktop: full modal */}
-      <div className="fixed inset-x-0 bottom-0 top-[10%] z-[91] m-0 w-full animate-slide-up rounded-t-2xl border border-[var(--card-border)] bg-[var(--card)] shadow-2xl
-                  md:inset-0 md:top-0 md:flex md:animate-none md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-sm">
-        {/* Desktop: container tengah — solid card */}
-        <div className="mx-auto flex w-full max-w-2xl flex-col md:mt-[10vh] md:max-h-[75vh] md:rounded-2xl md:border md:border-[var(--card-border)] md:bg-[var(--card)] md:shadow-xl">
+      {/* Mobile: full screen — Desktop: centered modal */}
+      <div className="fixed inset-0 z-[91] flex flex-col bg-[var(--card)] animate-slide-up
+                  md:inset-x-auto md:bottom-auto md:top-[10%] md:mx-auto md:w-full md:max-w-2xl md:max-h-[75vh] md:overflow-hidden md:animate-fade-in md:rounded-t-2xl md:border md:border-[var(--card-border)] md:shadow-2xl">
+        <div className="flex w-full max-w-2xl flex-col mx-auto flex-1 md:flex-none md:min-h-0">
           {/* ── Header / Search Input ── */}
           <div className="flex items-center gap-3 border-b border-[var(--card-border)] px-5 py-3 md:px-6 md:py-4">
           <div className="relative flex-1">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "@/lib/lang";
+import { translateApiError } from "@/lib/helpers";
 
 export default function ForgotPasswordPage() {
   const { t } = useTranslation();
@@ -26,7 +27,7 @@ export default function ForgotPasswordPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || t("auth.sendFailed"));
+        throw new Error(translateApiError(data.message, t) || t("auth.sendFailed"));
       }
 
       setSent(true);

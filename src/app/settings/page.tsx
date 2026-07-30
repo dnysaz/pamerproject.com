@@ -6,7 +6,7 @@ import { useTranslation } from "@/lib/lang";
 import SignOutButton from "@/components/SignOutButton";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { getObjPosition } from "@/lib/helpers";
+import { getObjPosition, translateApiError } from "@/lib/helpers";
 import PageSkeleton from "@/components/PageSkeleton";
 import EditPhotoModal from "@/components/EditPhotoModal";
 
@@ -152,7 +152,7 @@ export default function SettingsPage() {
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.message || t("settings.saveFailed"));
+        throw new Error(translateApiError(err.message, t) || t("settings.saveFailed"));
       }
 
       setSuccess(t("settings.saved"));
@@ -230,7 +230,7 @@ export default function SettingsPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || t("settings.changePasswordFailed"));
+        throw new Error(translateApiError(data.message, t) || t("settings.changePasswordFailed"));
       }
 
       setPasswordSuccess(t("settings.passwordChanged"));
@@ -768,7 +768,7 @@ export default function SettingsPage() {
                             await fetch("/api/auth/logout", { method: "POST" });
                             window.location.href = "/";
                           } else {
-                            setDeleteError(data.error || t("settings.deleteError"));
+                            setDeleteError(translateApiError(data.error, t) || t("settings.deleteError"));
                           }
                         } catch {
                           setDeleteError(t("error.networkError"));

@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslation } from "@/lib/lang";
+import { translateApiError } from "@/lib/helpers";
 
 export default function RegisterPage() {
   const { t } = useTranslation();
@@ -66,7 +67,7 @@ export default function RegisterPage() {
 
     if (!res.ok) {
       const err = await res.json();
-      setError(err.message || t("auth.registerFailed"));
+      setError(translateApiError(err.message, t) || t("auth.registerFailed"));
       setLoading("");
       return;
     }

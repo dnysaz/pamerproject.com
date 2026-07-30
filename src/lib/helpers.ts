@@ -94,3 +94,42 @@ export function getZoomLevel(pos: string): number {
  */
 export const VALID_POSITIONS = ["top", "center", "bottom"] as const;
 export type Position = (typeof VALID_POSITIONS)[number];
+
+/**
+ * Map pesan error dari API (Bahasa Indonesia) ke translation key.
+ * Fallback: return message as-is jika tidak ada mapping.
+ */
+export function translateApiError(
+  message: string,
+  t: (path: string, params?: Record<string, string | number>) => string
+): string {
+  const map: Record<string, string> = {
+    "Semua field harus diisi": "auth.allFieldsRequired",
+    "Format email tidak valid": "auth.invalidEmail",
+    "Email sudah terdaftar": "auth.emailExists",
+    "Akun berhasil dibuat": "auth.accountCreated",
+    "Email harus diisi": "auth.emailRequired",
+    "Token dan password harus diisi": "auth.tokenAndPasswordRequired",
+    "Token tidak valid atau sudah kadaluarsa": "auth.invalidToken",
+    "Password berhasil diubah. Silakan login.": "auth.passwordChanged",
+    "Terjadi kesalahan. Silakan coba lagi nanti.": "auth.errorTryAgain",
+    "Terjadi kesalahan. Silakan coba lagi.": "auth.errorTryAgain",
+    "Terlalu banyak permintaan. Silakan coba lagi nanti.": "auth.tooManyRequests",
+    "Jika email terdaftar, link reset password akan dikirimkan.": "auth.ifEmailRegistered",
+    "Username wajib diisi": "auth.usernameRequired",
+    "Password saat ini dan password baru harus diisi": "auth.currentAndNewRequired",
+    "Akun ini tidak memiliki password (mungkin login via sosial)": "auth.noPasswordSocialLogin",
+    "Password saat ini salah": "auth.wrongCurrentPassword",
+    "Posisi avatar tidak valid": "auth.invalidPosition",
+    "Posisi cover tidak valid": "auth.invalidPosition",
+    "Tidak ada data yang diupdate": "auth.noDataToUpdate",
+    "Harus login": "auth.loginRequired",
+    "Harus login terlebih dahulu": "auth.loginRequired",
+    "User tidak ditemukan": "error.userNotFound",
+    "Username tidak cocok": "settings.usernameMismatch",
+    "Gagal menghapus akun": "settings.deleteError",
+  };
+
+  const key = map[message];
+  return key ? t(key) : message;
+}
