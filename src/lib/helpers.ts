@@ -1,0 +1,96 @@
+/**
+ * Parse the Post.image JSON field into structured data.
+ * Supports:
+ * - JSON object: { imgs: string[], lnk?: string, gh?: string }
+ * - JSON array: string[]
+ * - Plain URL string (backward compat)
+ */
+export function parsePostImage(
+  image: string | null
+): { images: string[]; linkUrl: string | null; githubUrl: string | null } {
+  if (!image) return { images: [], linkUrl: null, githubUrl: null };
+  try {
+    const parsed = JSON.parse(image);
+    if (Array.isArray(parsed)) {
+      return { images: parsed, linkUrl: null, githubUrl: null };
+    }
+    if (parsed && typeof parsed === "object") {
+      return {
+        images: Array.isArray(parsed.imgs) ? parsed.imgs : [],
+        linkUrl: parsed.lnk || null,
+        githubUrl: parsed.gh || null,
+      };
+    }
+  } catch {
+    // Not JSON — plain URL string (backward compat)
+  }
+  return { images: [image], linkUrl: null, githubUrl: null };
+}
+
+/**
+ * Format a date string into relative time using translation function.
+ */
+export function getTimeAgo(dateStr: string, t: (key: string, params?: Record<string, string | number>) => string, lang?: string): string {
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHour = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHour / 24);
+
+  if (diffSec < 60) return t("timeAgo.justNow");
+  if (diffMin < 60) return t("timeAgo.minutes", { n: diffMin });
+  if (diffHour < 24) return t("timeAgo.hours", { n: diffHour });
+  if (diffDay < 7) return t("timeAgo.days", { n: diffDay });
+  return new Date(dateStr).toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+/**
+ * Encode position + zoom into a single string for storage.
+ * Format: "position:zoom" (e.g., "center:150" or just "center" for default 100%)
+ */
+export function encodePositionZoom(position: string, zoom: number): string {
+  if (zoom === 100) return position; // backward compat
+  return `${position}:${zoom}`;
+}
+
+/**
+ * Decode stored position string into position name & zoom percentage.
+ */
+export function decodePositionZoom(stored: string): { position: string; zoom: number } {
+  if (!stored || !stored.includes(":")) {
+    return { position: stored || "center", zoom: 100 };
+  }
+  const parts = stored.split(":");
+  const zoom = parseInt(parts[1], 10);
+  return {
+    position: parts[0],
+    zoom: isNaN(zoom) ? 100 : Math.max(50, Math.min(200, zoom)),
+  };
+}
+
+/**
+ * Map position string to CSS object-position value.
+ */
+export function getObjPosition(pos: string): string {
+  // Support encoded format "position:zoom"
+  const { position } = decodePositionZoom(pos);
+  if (position === "top") return "center top";
+  if (position === "bottom") return "center bottom";
+  return "center center";
+}
+
+/**
+ * Get zoom level from stored position string (default 100%).
+ */
+export function getZoomLevel(pos: string): number {
+  return decodePositionZoom(pos).zoom;
+}
+
+/**
+ * Valid position values for avatar/cover.
+ */
+export const VALID_POSITIONS = ["top", "center", "bottom"] as const;
+export type Position = (typeof VALID_POSITIONS)[number];
