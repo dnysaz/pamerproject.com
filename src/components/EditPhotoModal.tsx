@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useTranslation } from "@/lib/lang";
+import ErrorAlert from "@/components/ui/ErrorAlert";
 import { encodePositionZoom } from "@/lib/helpers";
 
 type Position = "top" | "center" | "bottom";
@@ -182,11 +183,7 @@ export default function EditPhotoModal({
         </div>
 
         <div className="p-5">
-          {error && (
-            <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
-              {error}
-            </div>
-          )}
+          {error && <ErrorAlert message={error} />}
 
           {/* Preview gambar */}
           <div className="relative mb-5 flex items-center justify-center">

@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useTranslation } from "@/lib/lang";
 import { translateApiError } from "@/lib/helpers";
+import ErrorAlert from "@/components/ui/ErrorAlert";
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -102,14 +103,7 @@ export default function ResetPasswordPage() {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-          {error && (
-            <div className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
-              <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-              </svg>
-              {error}
-            </div>
-          )}
+          {error && <ErrorAlert message={error} />}
 
           <div>
             <label htmlFor="password" className="block text-sm font-medium">

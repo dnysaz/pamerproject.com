@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getObjPosition, translateApiError } from "@/lib/helpers";
 import PageSkeleton from "@/components/PageSkeleton";
+import ErrorAlert from "@/components/ui/ErrorAlert";
 import EditPhotoModal from "@/components/EditPhotoModal";
 
 type EditTarget = "avatar" | "cover" | null;
@@ -331,12 +332,8 @@ export default function SettingsPage() {
             <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6">
               <h2 className="text-lg font-extrabold">{t("settings.profileInfo")}</h2>
 
-              {error && (
-                <div className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</div>
-              )}
-              {success && (
-                <div className="mt-3 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-600">{success}</div>
-              )}
+              {error && <ErrorAlert message={error} />}
+              {success && <ErrorAlert type="success" message={success} />}
 
               <div className="mt-5 space-y-4">
                 {/* Email (disabled) */}
@@ -529,12 +526,8 @@ export default function SettingsPage() {
               <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6">
                 <h2 className="text-lg font-extrabold">{t("settings.changePassword")}</h2>
 
-                {passwordError && (
-                  <div className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{passwordError}</div>
-                )}
-                {passwordSuccess && (
-                  <div className="mt-3 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-600">{passwordSuccess}</div>
-                )}
+                {passwordError && <ErrorAlert message={passwordError} />}
+                {passwordSuccess && <ErrorAlert type="success" message={passwordSuccess} />}
 
                 <div className="mt-5 space-y-4">
                   {/* Current Password */}
@@ -732,14 +725,7 @@ export default function SettingsPage() {
                     className="block w-full rounded-lg border border-red-300 px-3 py-2.5 text-sm outline-none transition-all placeholder:text-red-300 focus:border-red-500 focus:ring-1 focus:ring-red-500 dark:border-red-800 dark:bg-red-950/20 dark:placeholder:text-red-700"
                   />
 
-                  {deleteError && (
-                    <div className="flex items-center gap-1.5 rounded-lg bg-red-100 px-3 py-2 text-xs text-red-700 dark:bg-red-950/40 dark:text-red-400">
-                      <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-                      </svg>
-                      {deleteError}
-                    </div>
-                  )}
+                  {deleteError && <ErrorAlert message={deleteError} />}
 
                   <div className="flex gap-2">
                     <button

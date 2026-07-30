@@ -1522,6 +1522,7 @@ export default function PostDetailPage() {
         )}
       </div>
     </div>
+    <div className="pb-24 md:pb-0" />
     </>
   );
 }

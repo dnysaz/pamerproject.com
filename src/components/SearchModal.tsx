@@ -135,19 +135,16 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   // ── Reset state setiap modal dibuka/tutup ──
   useEffect(() => {
     if (isOpen) {
-      // Lock body scroll — iOS Safari fix: keyboard tidak boleh angkat halaman
+      // Lock body scroll
       const scrollY = window.scrollY;
       document.body.style.overflow = "hidden";
       document.body.style.position = "fixed";
       document.body.style.top = `-${scrollY}px`;
       document.body.style.width = "100%";
 
-      // Focus langsung + delay untuk mobile (keyboard butuh waktu setelah modal render)
-      inputRef.current?.focus();
-      const id = setTimeout(() => inputRef.current?.focus(), 350);
+      // No auto-focus — user klik sendiri inputnya.
+      // Ini hindari iOS keyboard scroll bug sepenuhnya.
       return () => {
-        clearTimeout(id);
-        // Restore body scroll
         document.body.style.overflow = "";
         document.body.style.position = "";
         document.body.style.top = "";
@@ -342,14 +339,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[90]">
+    <div className="fixed inset-0 z-[90] md:flex md:items-start md:justify-center">
       {/* Backdrop — purely visual, NO close-on-click-outside */}
       <div className="fixed inset-0 bg-black/50 backdrop-blur-md" />
 
-      {/* Mobile: full screen — Desktop: centered modal */}
-      <div className="fixed inset-0 z-[91] flex flex-col bg-[var(--card)] animate-slide-up
-                  md:inset-x-auto md:bottom-auto md:top-[10%] md:mx-auto md:w-full md:max-w-2xl md:max-h-[75vh] md:overflow-hidden md:animate-fade-in md:rounded-t-2xl md:border md:border-[var(--card-border)] md:shadow-2xl">
-        <div className="flex w-full max-w-2xl flex-col mx-auto flex-1 md:flex-none md:min-h-0">
+      {/* Mobile: full screen (absolute inside fixed parent = no iOS scroll bug) — Desktop: centered modal */}
+      <div className="absolute inset-0 z-[91] flex flex-col bg-[var(--card)] animate-slide-up
+                  md:relative md:inset-x-auto md:top-auto md:bottom-auto md:mt-[10vh] md:w-full md:max-w-2xl md:h-[85dvh] md:overflow-hidden md:animate-fade-in md:rounded-2xl md:border md:border-[var(--card-border)] md:shadow-2xl">
+        <div className="flex w-full max-w-2xl flex-col mx-auto flex-1 md:flex-1 md:min-h-0">
           {/* ── Header / Search Input ── */}
           <div className="flex items-center gap-3 border-b border-[var(--card-border)] px-5 py-3 md:px-6 md:py-4">
           <div className="relative flex-1">

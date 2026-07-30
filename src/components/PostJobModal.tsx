@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/lib/lang";
 import { translateApiError } from "@/lib/helpers";
+import ErrorAlert from "@/components/ui/ErrorAlert";
 
 interface JobFormData {
   title: string;
@@ -185,11 +186,7 @@ export default function PostJobModal({ onClose, onSuccess, editJob }: PostJobMod
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
-          {error && (
-            <div className="rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm p-3">
-              {error}
-            </div>
-          )}
+          {error && <ErrorAlert message={error} />}
 
           {/* Row: Title + Company */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

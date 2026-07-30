@@ -1489,6 +1489,7 @@ export default function ProjectDetailPage() {
         )}
       </div>
     </div>
+    <div className="pb-24 md:pb-0" />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Avatar from "./ui/Avatar";
 import { useTranslation } from "@/lib/lang";
 import { translateApiError } from "@/lib/helpers";
+import ErrorAlert from "@/components/ui/ErrorAlert";
 
 type PostType = "cerita" | "project";
 
@@ -408,11 +409,7 @@ export default function MulaiPamerModal({
         </div>
 
         <div className="max-h-[65vh] overflow-y-auto p-4">
-          {error && (
-            <div className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
-              {error}
-            </div>
-          )}
+          {error && <ErrorAlert message={error} />}
 
           {/* Header user info */}
           <div className="flex items-center gap-3">

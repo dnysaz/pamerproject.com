@@ -191,7 +191,7 @@ const id = {
     notYourPost: "Bukan postinganmu",
     postDeleted: "Postingan berhasil dihapus",
     projectNotFound: "Project tidak ditemukan",
-    forbidden: "Forbidden",
+    forbidden: "Dilarang",
     jobTitleRequired: "Judul lowongan wajib diisi",
     companyNameRequired: "Nama perusahaan wajib diisi",
     jobNotFound: "Lowongan tidak ditemukan",
