@@ -9,7 +9,9 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "seed": "npx prisma db seed --ts scripts/seed-giveaway.ts",
-    "seed-giveaway": "npx tsx scripts/seed-giveaway.ts"
+    "seed-giveaway": "npx tsx scripts/seed-giveaway.ts",
+    "seed-admin": "npx tsx scripts/seed-admin.ts",
+    "seed": "npx prisma db seed --ts scripts/seed-admin.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

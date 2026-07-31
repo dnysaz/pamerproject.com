@@ -80,9 +80,10 @@ model Project {
 model Post {
   id        String   @id @default(cuid())
   type      String   @default("cerita")
-  slug      String?   @unique
+  slug      String?  @unique
   content   String
   image     String?
+  pinned    Boolean  @default(false)
   projectId String?
   userId    String
   createdAt DateTime @default(now())
