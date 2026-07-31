@@ -78,7 +78,8 @@ export default function MulaiPamerModal({
   const linkInputRef = useRef<HTMLInputElement>(null);
   const githubInputRef = useRef<HTMLInputElement>(null);
 
-  const sessionUser = session?.user as { username?: string; name?: string | null; image?: string | null } | undefined;
+  const sessionUser = session?.user as { username?: string; name?: string | null; image?: string | null; role?: string } | undefined;
+  const isAdmin = sessionUser?.role === "ADMIN";
 
   const objectUrlsRef = useRef<string[]>([]);
   const prevOpen = useRef(isOpen);
@@ -250,6 +251,7 @@ export default function MulaiPamerModal({
   };
 
   const [submitting, setSubmitting] = useState(false);
+  const [adminPin, setAdminPin] = useState(false);
 
   // Insert code block markers at cursor position in textarea
   const insertCodeBlock = () => {
@@ -351,6 +353,16 @@ export default function MulaiPamerModal({
       if (!res.ok) {
         const err = await res.json();
         throw new Error(translateApiError(err.message, t) || t("createPost.placeholder"));
+      }
+
+      const data = await res.json();
+
+      if (isAdmin && adminPin) {
+        await fetch("/api/admin/pin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: data.post.id, type: "post" }),
+        });
       }
 
       onSuccess?.();
@@ -780,6 +792,17 @@ export default function MulaiPamerModal({
         )}
 
         <div className="px-4 pb-6 pt-3">
+          {isAdmin && (
+            <label className="mb-3 flex items-center gap-2 text-sm font-medium text-[var(--muted)]">
+              <input
+                type="checkbox"
+                checked={adminPin}
+                onChange={(e) => setAdminPin(e.target.checked)}
+                className="h-4 w-4 rounded border-[var(--card-border)] accent-[var(--brand)]"
+              />
+              Pin post ini
+            </label>
+          )}
           <button
             onClick={handleSubmit}
             disabled={submitting || (postType === "cerita" ? (!text.trim() && images.length === 0 && !linkUrl && !githubUrl) : !title.trim())}

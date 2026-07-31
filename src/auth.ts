@@ -43,6 +43,7 @@ export const authOptions: NextAuthOptions = {
           email: user.email,
           username: user.username,
           image: user.avatar,
+          role: user.role,
         };
       },
     }),
@@ -101,17 +102,28 @@ export const authOptions: NextAuthOptions = {
         token.id = user.id;
         token.username = (user as any).username;
         token.picture = user.image;
+        const dbUser = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { role: true, username: true, avatar: true, name: true },
+        });
+        if (dbUser) {
+          token.role = dbUser.role;
+          token.username = dbUser.username;
+          token.picture = dbUser.avatar;
+          token.name = dbUser.name;
+        }
       }
       // Update token saat session di-update — baca data terbaru dari DB
       if (trigger === "update") {
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id as string },
-          select: { avatar: true, username: true, name: true },
+          select: { avatar: true, username: true, name: true, role: true },
         });
         if (dbUser) {
           token.picture = dbUser.avatar;
           token.username = dbUser.username;
           token.name = dbUser.name;
+          token.role = dbUser.role;
         }
       }
       return token;
@@ -121,6 +133,7 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).id = token.id;
         (session.user as any).username = token.username;
         (session.user as any).image = token.picture;
+        (session.user as any).role = token.role;
       }
       return session;
     },
