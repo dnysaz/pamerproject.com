@@ -48,8 +48,10 @@ export async function POST(req: Request) {
     const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
     const resetLink = `${baseUrl}/reset-password/${resetToken}`;
 
-    // Send email
-    await sendResetPasswordEmail(email, resetLink);
+    // Send email — detect language from Accept-Language header
+    const acceptLang = req.headers.get("accept-language") || "";
+    const emailLang = acceptLang.includes("en") ? "en" : "id";
+    await sendResetPasswordEmail(email, resetLink, emailLang);
 
     return NextResponse.json({
       message:

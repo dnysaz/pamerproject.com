@@ -1,9 +1,20 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
+import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    // 🔒 Rate limit: max 3 attempts per IP per 5 menit
+    const rlKey = getRateLimitKey(req, "reset-password");
+    const rl = checkRateLimit(rlKey, { max: 3, windowMs: 5 * 60 * 1000 });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { message: "Terlalu banyak permintaan. Silakan coba lagi nanti." },
+        { status: 429, headers: { "Retry-After": String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
+      );
+    }
+
     const { token, password } = await req.json();
 
     if (!token || !password) {
