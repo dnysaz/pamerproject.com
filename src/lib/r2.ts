@@ -1,9 +1,5 @@
 import { randomUUID } from "node:crypto";
-import {
-  S3Client,
-  PutObjectCommand,
-  DeleteObjectCommand,
-} from "@aws-sdk/client-s3";
+import { AwsClient } from "aws4fetch";
 
 const accountId = (process.env.R2_ACCOUNT_ID || "").trim();
 const accessKeyId = (process.env.R2_ACCESS_KEY_ID || "").trim();
@@ -11,21 +7,20 @@ const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || "").trim();
 const bucketName = (process.env.R2_BUCKET_NAME || "pamerproject").trim();
 const endpoint =
   (process.env.R2_ENDPOINT ||
-  `https://${accountId}.r2.cloudflarestorage.com`).trim();
+    `https://${accountId}.r2.cloudflarestorage.com`).trim();
 
-let client: S3Client | null = null;
+const region = "auto";
+const service = "s3";
 
-function getClient(): S3Client {
+let client: AwsClient | null = null;
+
+function getClient(): AwsClient {
   if (!client) {
-    client = new S3Client({
-      region: "auto",
-      endpoint,
-      credentials: {
-        accessKeyId,
-        secretAccessKey,
-      },
-      forcePathStyle: true,
-      requestChecksumCalculation: "WHEN_REQUIRED",
+    client = new AwsClient({
+      accessKeyId,
+      secretAccessKey,
+      service,
+      region,
     });
   }
   return client;
@@ -33,6 +28,14 @@ function getClient(): S3Client {
 
 export function isR2Configured(): boolean {
   return !!(accountId && accessKeyId && secretAccessKey && bucketName);
+}
+
+/**
+ * Build the S3 API URL for a given key.
+ */
+function objectUrl(key: string): URL {
+  const base = endpoint.endsWith("/") ? endpoint.slice(0, -1) : endpoint;
+  return new URL(`${base}/${bucketName}/${key}`);
 }
 
 /**
@@ -51,16 +54,23 @@ export async function uploadToR2(
   }
 
   const s3 = getClient();
+  const url = objectUrl(key);
 
-  await s3.send(
-    new PutObjectCommand({
-      Bucket: bucketName,
-      Key: key,
-      Body: buffer,
-      ContentType: contentType,
-      CacheControl: "public, max-age=31536000, immutable",
-    })
-  );
+  const response = await s3.fetch(url.toString(), {
+    method: "PUT",
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=31536000, immutable",
+    },
+    body: new Uint8Array(buffer),
+  });
+
+  if (!response.ok) {
+    const text = await response.text().catch(() => "Unknown error");
+    throw new Error(
+      `R2 upload failed (${response.status}): ${text.slice(0, 200)}`
+    );
+  }
 
   // Return public URL — if R2_PUBLIC_URL is set, use it; otherwise construct from endpoint
   const publicBase = process.env.R2_PUBLIC_URL || `${endpoint}/${bucketName}`;
@@ -76,12 +86,18 @@ export async function deleteFromR2(key: string): Promise<void> {
   if (!isR2Configured()) return;
 
   const s3 = getClient();
-  await s3.send(
-    new DeleteObjectCommand({
-      Bucket: bucketName,
-      Key: key,
-    })
-  );
+  const url = objectUrl(key);
+
+  const response = await s3.fetch(url.toString(), {
+    method: "DELETE",
+  });
+
+  if (!response.ok && response.status !== 404) {
+    const text = await response.text().catch(() => "Unknown error");
+    throw new Error(
+      `R2 delete failed (${response.status}): ${text.slice(0, 200)}`
+    );
+  }
 }
 
 /**
@@ -110,7 +126,9 @@ export function extractImageKey(publicUrl: string): string | null {
 }
 
 /** Delete a single image from R2 by its public URL (no-op if not an R2 URL). */
-export async function deleteImageByUrl(publicUrl: string | null | undefined): Promise<void> {
+export async function deleteImageByUrl(
+  publicUrl: string | null | undefined
+): Promise<void> {
   if (!publicUrl) return;
   const key = extractImageKey(publicUrl);
   if (!key) return;
@@ -123,7 +141,12 @@ export function parsePostImageUrls(image: string | null): string[] {
   try {
     const parsed = JSON.parse(image);
     if (Array.isArray(parsed)) return parsed;
-    if (parsed && typeof parsed === "object" && Array.isArray(parsed.imgs)) return parsed.imgs;
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      Array.isArray(parsed.imgs)
+    )
+      return parsed.imgs;
   } catch {}
   return [image];
 }
