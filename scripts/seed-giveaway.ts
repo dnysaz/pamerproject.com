@@ -1,25 +1,14 @@
 import "dotenv/config";
 import prisma from "../src/lib/prisma";
-import bcrypt from "bcryptjs";
 
 async function main() {
-  const existing = await prisma.user.findFirst({
+  const adminUser = await prisma.user.findFirst({
     where: { role: "ADMIN" },
   });
 
-  let adminUser;
-  if (existing) {
-    adminUser = existing;
-  } else {
-    adminUser = await prisma.user.create({
-      data: {
-        name: "Admin",
-        username: "admin",
-        email: "admin@pamerproject.com",
-        password: await bcrypt.hash("admin123", 12),
-        role: "ADMIN",
-      },
-    });
+  if (!adminUser) {
+    console.error("Tidak ada user admin. Jalankan npm run seed-admin terlebih dahulu.");
+    process.exit(1);
   }
 
   const existingGiveaway = await prisma.project.findFirst({

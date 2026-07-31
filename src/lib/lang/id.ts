@@ -34,6 +34,7 @@ const id = {
     projects: "Projects",
     technews: "TechNews Info",
     freelance: "Freelance Jobs",
+    dashboard: "Dashboard",
     trending: "Trending",
     noTrending: "Belum ada project trending",
     viewAll: "Lihat semua project",
@@ -529,6 +530,21 @@ const id = {
     hours: "{n} jam",
     days: "{n} hari",
     months: "{n} bln",
+  },
+
+  // ── Dashboard (Admin) ──────────────────────────────
+  dashboard: {
+    title: "Dashboard",
+    tabStatistic: "Statistik",
+    tabEvent: "Event",
+    tabSetting: "Pengaturan",
+    comingSoon: "Segera hadir",
+    users: "User",
+    projects: "Project",
+    stories: "Cerita",
+    trendUsers: "Trend Registrasi User",
+    trendProjects: "Trend Pembuatan Project",
+    trendStories: "Trend Pembuatan Cerita",
   },
 
 

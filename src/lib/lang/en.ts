@@ -34,6 +34,7 @@ const en = {
     projects: "Projects",
     technews: "TechNews Info",
     freelance: "Freelance Jobs",
+    dashboard: "Dashboard",
     trending: "Trending",
     noTrending: "No trending projects",
     viewAll: "View all projects",
@@ -529,6 +530,21 @@ const en = {
     hours: "{n} hr",
     days: "{n} day",
     months: "{n} mo",
+  },
+
+  // ── Dashboard (Admin) ──────────────────────────────
+  dashboard: {
+    title: "Dashboard",
+    tabStatistic: "Statistics",
+    tabEvent: "Event",
+    tabSetting: "Settings",
+    comingSoon: "Coming soon",
+    users: "Users",
+    projects: "Projects",
+    stories: "Stories",
+    trendUsers: "User Registration Trend",
+    trendProjects: "Project Creation Trend",
+    trendStories: "Story Creation Trend",
   },
 
 
