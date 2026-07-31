@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "seed": "npx prisma db seed --ts scripts/seed-giveaway.ts",
+    "seed-giveaway": "npx tsx scripts/seed-giveaway.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
