@@ -234,6 +234,12 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ slug:
     // Hapus gambar dari R2 sebelum hapus record
     await deletePostImages(post.image);
 
+    // Hapus project terkait jika ini postingan project
+    // (Post → Project punya onDelete: SetNull, jadi project tidak otomatis terhapus)
+    if (post.projectId) {
+      await prisma.project.delete({ where: { id: post.projectId } });
+    }
+
     await prisma.post.delete({ where });
 
     return NextResponse.json({ message: "Postingan berhasil dihapus" });
