@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "@/lib/lang";
 import SignOutButton from "@/components/SignOutButton";
+import PinManager from "@/components/PinManager";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getObjPosition, translateApiError } from "@/lib/helpers";
@@ -643,6 +644,16 @@ export default function SettingsPage() {
                     {t("settings.socialLoginPasswordInfo")}
                   </p>
                 </div>
+              </div>
+            )}
+
+            {/* ── Admin: Pin Management ────────────── */}
+            {(sessionUser as any)?.role === "ADMIN" && (
+              <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6">
+                <h2 className="text-lg font-extrabold">{t("settings.pinManagement")}</h2>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">{t("settings.currentPin")}</p>
+
+                <PinManager />
               </div>
             )}
 

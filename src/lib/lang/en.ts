@@ -347,6 +347,17 @@ const en = {
     lightThemeActive: "Light theme active",
     savePhotoFailed: "Failed to save photo",
     deletePhotoFailed: "Failed to delete",
+    admin: "Admin",
+    pinManagement: "Manage Homepage Pin",
+    currentPin: "Current Pin",
+    noPin: "Nothing pinned yet",
+    pinProject: "Pin Project to Homepage",
+    pinPost: "Pin Story to Homepage",
+    unpin: "Unpin",
+    pinSuccess: "Successfully pinned to homepage!",
+    unpinSuccess: "Successfully unpinned",
+    pinError: "Failed to update pin",
+    pinSelectPlaceholder: "Select a project or story to pin",
   },
 
   // ── Chat / Send ───────────────────────────────────────

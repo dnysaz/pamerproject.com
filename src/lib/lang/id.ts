@@ -347,6 +347,17 @@ const id = {
     lightThemeActive: "Tema terang aktif",
     savePhotoFailed: "Gagal menyimpan foto",
     deletePhotoFailed: "Gagal menghapus",
+    admin: "Admin",
+    pinManagement: "Kelola Pin Beranda",
+    currentPin: "Pin Saat Ini",
+    noPin: "Belum ada yang di-pin",
+    pinProject: "Sematkan Project ke Beranda",
+    pinPost: "Sematkan Cerita ke Beranda",
+    unpin: "Lepas Sematan",
+    pinSuccess: "Berhasil di-pin ke beranda!",
+    unpinSuccess: "Berhasil dilepas sematannya",
+    pinError: "Gagal memperbarui pin",
+    pinSelectPlaceholder: "Pilih project atau cerita untuk di-pin",
   },
 
   // ── Chat / Send ───────────────────────────────────────
