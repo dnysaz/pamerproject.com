@@ -38,6 +38,12 @@ function objectUrl(key: string): URL {
   return new URL(`${base}/${bucketName}/${key}`);
 }
 
+/** Public base URL (no trailing slash) — used for returned URLs and key extraction. */
+function publicBaseUrl(): string {
+  const base = process.env.R2_PUBLIC_URL || `${endpoint}/${bucketName}`;
+  return base.endsWith("/") ? base.slice(0, -1) : base;
+}
+
 /**
  * Upload buffer ke Cloudflare R2.
  * Returns URL publik gambar yang sudah diupload.
@@ -73,10 +79,7 @@ export async function uploadToR2(
   }
 
   // Return public URL — if R2_PUBLIC_URL is set, use it; otherwise construct from endpoint
-  const publicBase = process.env.R2_PUBLIC_URL || `${endpoint}/${bucketName}`;
-  const publicUrl = `${publicBase}/${key}`;
-
-  return publicUrl;
+  return `${publicBaseUrl()}/${key}`;
 }
 
 /**
@@ -117,7 +120,7 @@ export function generateFileKey(ext: string): string {
 /** Extract R2 key from a public URL. Returns null if the URL doesn't match R2. */
 export function extractImageKey(publicUrl: string): string | null {
   if (!publicUrl) return null;
-  const publicBase = process.env.R2_PUBLIC_URL || `${endpoint}/${bucketName}`;
+  const publicBase = publicBaseUrl();
   if (publicUrl.startsWith(publicBase)) {
     const key = publicUrl.slice(publicBase.length + 1);
     return key || null;
