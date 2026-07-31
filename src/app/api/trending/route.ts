@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { cacheHeaders } from "@/lib/cache";
 
 export async function GET() {
   try {
@@ -41,7 +40,13 @@ export async function GET() {
       .slice(0, 5)
       .map((item, index) => ({ ...item, rank: index + 1 }));
 
-    return NextResponse.json({ trending: scored }, { headers: cacheHeaders(120) });
+    return NextResponse.json({ trending: scored }, {
+      headers: {
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0",
+      },
+    });
   } catch {
     return NextResponse.json({ trending: [] });
   }

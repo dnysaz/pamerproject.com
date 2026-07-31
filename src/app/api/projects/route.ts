@@ -34,7 +34,13 @@ export async function GET(req: Request) {
       prisma.project.count({ where: { status: "PUBLISHED", visibility: "PUBLIC" } }),
     ]);
 
-    return NextResponse.json({ projects, total });
+    return NextResponse.json({ projects, total }, {
+      headers: {
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0",
+      },
+    });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Gagal memuat project";
     return NextResponse.json({ message }, { status: 500 });
