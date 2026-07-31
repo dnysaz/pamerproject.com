@@ -5,13 +5,13 @@ import {
   DeleteObjectCommand,
 } from "@aws-sdk/client-s3";
 
-const accountId = process.env.R2_ACCOUNT_ID || "";
-const accessKeyId = process.env.R2_ACCESS_KEY_ID || "";
-const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY || "";
-const bucketName = process.env.R2_BUCKET_NAME || "pamerproject";
+const accountId = (process.env.R2_ACCOUNT_ID || "").trim();
+const accessKeyId = (process.env.R2_ACCESS_KEY_ID || "").trim();
+const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || "").trim();
+const bucketName = (process.env.R2_BUCKET_NAME || "pamerproject").trim();
 const endpoint =
-  process.env.R2_ENDPOINT ||
-  `https://${accountId}.r2.cloudflarestorage.com`;
+  (process.env.R2_ENDPOINT ||
+  `https://${accountId}.r2.cloudflarestorage.com`).trim();
 
 let client: S3Client | null = null;
 
@@ -24,6 +24,8 @@ function getClient(): S3Client {
         accessKeyId,
         secretAccessKey,
       },
+      forcePathStyle: true,
+      requestChecksumCalculation: "WHEN_REQUIRED",
     });
   }
   return client;
