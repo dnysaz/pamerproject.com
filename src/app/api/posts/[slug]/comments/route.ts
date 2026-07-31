@@ -85,7 +85,7 @@ export async function POST(
       return NextResponse.json({ message: "Harus login terlebih dahulu" }, { status: 401 });
     }
 
-    const { allowed } = checkRateLimit(getRateLimitKey(req, "comment"), { max: 20, windowMs: 60_000 });
+    const { allowed } = await checkRateLimit(getRateLimitKey(req, "comment"), { max: 20, windowMs: 60_000 });
     if (!allowed) {
       return NextResponse.json({ message: "Terlalu banyak request, coba lagi nanti" }, { status: 429 });
     }

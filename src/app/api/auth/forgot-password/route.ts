@@ -6,9 +6,9 @@ import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
-    // 🔒 Rate limit: max 3 request per IP per 5 menit
+    // Rate limit: max 3 requests per IP per 5 minutes
     const rlKey = getRateLimitKey(req, "forgot-password");
-    const rl = checkRateLimit(rlKey, { max: 3, windowMs: 5 * 60 * 1000 });
+    const rl = await checkRateLimit(rlKey, { max: 3, windowMs: 5 * 60 * 1000 });
     if (!rl.allowed) {
       return NextResponse.json(
         { message: "Terlalu banyak permintaan. Silakan coba lagi nanti." },

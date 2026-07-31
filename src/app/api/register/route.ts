@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 🔒 Validasi format email
+    // Validasi format email
     if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { message: "Format email tidak valid" },
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 🔒 Validasi panjang password minimal
+    // Validasi panjang password minimal
     if (password.length < 6) {
       return NextResponse.json(
         { message: "Password minimal 6 karakter" },

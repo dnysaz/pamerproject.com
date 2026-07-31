@@ -6,15 +6,15 @@ import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
   try {
-    // 🔒 Wajib login untuk upload
+    // Wajib login untuk upload
     const session = await auth();
     if (!session?.user?.id) {
       return NextResponse.json({ error: "Harus login terlebih dahulu" }, { status: 401 });
     }
 
-    // 🔒 Rate limit: max 10 upload per user per menit
+    // Rate limit: max 10 uploads per user per minute
     const rlKey = getRateLimitKey(req, `upload:${session.user.id}`);
-    const rl = checkRateLimit(rlKey, { max: 10, windowMs: 60 * 1000 });
+    const rl = await checkRateLimit(rlKey, { max: 10, windowMs: 60 * 1000 });
     if (!rl.allowed) {
       return NextResponse.json(
         { error: "Terlalu banyak upload. Tunggu 1 menit." },

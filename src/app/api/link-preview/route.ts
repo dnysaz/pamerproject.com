@@ -57,7 +57,7 @@ function parseOgMeta(html: string, url: string): OgData {
 
 export async function GET(req: NextRequest) {
   try {
-    const rl = checkRateLimit(getRateLimitKey(req, "link-preview"), { max: 30, windowMs: 60_000 });
+    const rl = await checkRateLimit(getRateLimitKey(req, "link-preview"), { max: 30, windowMs: 60_000 });
     if (!rl.allowed) {
       return NextResponse.json(
         { error: "Terlalu banyak permintaan" },
